@@ -986,8 +986,9 @@ function render(d, mode){
   D=d; MODE=mode;
   countUp($('#kTotal'), d.total||0);
   const uns = (U && U.total) || 0;
-  countUp($('#kUns'), uns); countUp($('#kAll'), (d.total||0) + uns);
-  countUp($('#kPart'), (U && U.extra && U.extra['Partially Completed']) || 0);
+  const part = (U && U.extra && U.extra['Partially Completed']) || 0;
+  countUp($('#kUns'), uns); countUp($('#kAll'), (d.total||0) + uns + part);
+  countUp($('#kPart'), part);
   MapStage.setData(d.divisions||{});
   Object.keys(chartType).forEach(k=>renderChart(k, true));
   timelineNote(); unsuccessfulNote(); setStatus(); applyLayout();
