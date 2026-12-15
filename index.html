@@ -363,6 +363,7 @@ footer{margin-top:40px;color:var(--muted);font-size:14px;display:flex;justify-co
             <div class="kpi kpi-top census-only"><p class="lbl" data-edit="kpi.all">Total Firms Approached</p><p class="big" id="kAll">0</p></div>
             <div class="kpi"><p class="lbl" data-edit="kpi.ok">Successful Surveys</p><p class="val" id="kTotal">0</p></div>
             <div class="kpi census-only"><p class="lbl" data-edit="kpi.uns">Unsuccessful Surveys</p><p class="val" id="kUns">0</p></div>
+            <div class="kpi census-only"><p class="lbl" data-edit="kpi.partial">Partially Completed</p><p class="val" id="kPart">0</p></div>
           </div></div>
           <div class="seg dim" role="group" aria-label="Map view"><button data-view="3d" aria-pressed="true">3D</button><button data-view="2d" aria-pressed="false">2D</button></div>
         </div>
@@ -986,6 +987,7 @@ function render(d, mode){
   countUp($('#kTotal'), d.total||0);
   const uns = (U && U.total) || 0;
   countUp($('#kUns'), uns); countUp($('#kAll'), (d.total||0) + uns);
+  countUp($('#kPart'), (U && U.extra && U.extra['Partially Completed']) || 0);
   MapStage.setData(d.divisions||{});
   Object.keys(chartType).forEach(k=>renderChart(k, true));
   timelineNote(); unsuccessfulNote(); setStatus(); applyLayout();
