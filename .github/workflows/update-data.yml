@@ -45,9 +45,9 @@ jobs:
         continue-on-error: true
         env:
           UNSUCCESSFUL_SHEET_URL: ${{ secrets.UNSUCCESSFUL_SHEET_URL }}
-          # one tab per status: "Status name=gid" (gid = the #gid=... part of the tab's address)
-          UNSUCCESSFUL_TABS: "Not Found=0; Closed=1603948731; Rejected=737380960; Delayed=800423796"
-          UNSUCCESSFUL_COMPANY_COLUMN: "Firm Name"
+          # summary sheet: one row per enumerator, one column per status; chart = column sums
+          UNSUCCESSFUL_SUM_COLUMNS: "Not Found; Closed; Rejected; Delayed"
+          UNSUCCESSFUL_EXTRA_COLUMNS: "Partially Completed"
         run: python scripts/fetch_sheet.py
 
       - name: Commit data files if they changed
