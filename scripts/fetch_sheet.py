@@ -12,6 +12,12 @@ Environment variables (GitHub Secrets):
        (sheet shared as "Anyone with the link: Viewer")
      - a "Publish to web" CSV link (...pub?gid=...&output=csv)
 Optional:
+  UNSUCCESSFUL_SUM_COLUMNS       summary mode (current setup): the sheet has one row per enumerator and
+                                 one column per status, e.g. "Not Found; Closed; Rejected; Delayed".
+                                 Each status = the column's sum over all enumerator rows (a row named
+                                 "Total" is skipped), in the order listed.
+  UNSUCCESSFUL_EXTRA_COLUMNS     summary mode: other columns to sum and pass to the website without
+                                 adding them to the chart, e.g. "Partially Completed".
   UNSUCCESSFUL_TABS              one tab per status, e.g.
                                  "Not Found=448647754; Closed=960313769; Rejected=66619800"
                                  (status name = tab's gid, from the #gid=... part of the tab's address).
@@ -167,6 +173,50 @@ def count_tabs(url, tabs):
     }
 
 
+def split_names(spec):
+    return [clean(p) for p in re.split(r"[;\n]", spec or "") if clean(p)]
+
+
+def to_number(v):
+    try:
+        return int(round(float(clean(v).replace(",", "")))) if clean(v) else 0
+    except ValueError:
+        sys.exit(f"[unsuccessful] '{v}' is not a number. Check the summary sheet.")
+
+
+def sum_columns(url, columns, extra_columns):
+    """Summary sheet: one row per enumerator, one column per status. Sum each column."""
+    headers, rows = read_csv(csv_url(url))
+    if not headers:
+        sys.exit("[unsuccessful] The summary sheet looks empty.")
+
+    def column(name):
+        for h in headers:
+            if clean(h).lower() == name.lower():
+                return h
+        sys.exit(f"[unsuccessful] Column '{name}' not found. Columns in the sheet: {headers}")
+
+    name_col = headers[0]
+    people = [r for r in rows if clean(r.get(name_col, "")) and clean(r.get(name_col, "")).lower() != "total"]
+    sums = lambda name: sum(to_number(r.get(column(name), "")) for r in people)
+    labels = list(columns)
+    values = [sums(c) for c in columns]
+    extra = {c: sums(c) for c in extra_columns}
+    print(f"[unsuccessful] summary sheet: {len(people)} enumerators, columns {headers}")
+    if extra:
+        print(f"  extra: {extra}")
+    return {
+        "updated_at": datetime.now(TZ).isoformat(),
+        "source": "google-sheet-summary",
+        "total": sum(values),
+        "reasons": {"labels": labels, "values": values},
+        "extra": extra,
+        "enumerators": len(people),
+        "divisions": None,
+        "unplaced": 0,
+    }
+
+
 def write(data):
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
@@ -178,6 +228,10 @@ def main():
     url = os.environ.get("UNSUCCESSFUL_SHEET_URL")
     if not url:
         print("[unsuccessful] UNSUCCESSFUL_SHEET_URL not set, skipping.")
+        return
+    sum_spec = split_names(os.environ.get("UNSUCCESSFUL_SUM_COLUMNS"))
+    if sum_spec:
+        write(sum_columns(url, sum_spec, split_names(os.environ.get("UNSUCCESSFUL_EXTRA_COLUMNS"))))
         return
     tabs_spec = os.environ.get("UNSUCCESSFUL_TABS", "").strip()
     if tabs_spec:
