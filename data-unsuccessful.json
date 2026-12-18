@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-18T12:24:49.632728+06:00",
+ "updated_at": "2026-12-18T19:13:47.441880+06:00",
  "source": "google-sheet-summary",
- "total": 1204,
+ "total": 1203,
  "reasons": {
   "labels": [
    "Not Found",
@@ -13,11 +13,11 @@
    697,
    209,
    117,
-   181
+   180
   ]
  },
  "extra": {
-  "Partially Completed": 118
+  "Partially Completed": 119
  },
  "enumerators": 34,
  "divisions": null,
