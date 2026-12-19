@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-19T19:58:04.347982+06:00",
+ "updated_at": "2026-12-20T00:15:27.607786+06:00",
  "source": "google-sheet-summary",
- "total": 1202,
+ "total": 1198,
  "reasons": {
   "labels": [
    "Not Found",
@@ -10,14 +10,14 @@
    "Delayed"
   ],
   "values": [
-   695,
-   210,
+   693,
+   211,
    117,
-   180
+   177
   ]
  },
  "extra": {
-  "Partially Completed": 118
+  "Partially Completed": 117
  },
  "enumerators": 34,
  "divisions": null,
