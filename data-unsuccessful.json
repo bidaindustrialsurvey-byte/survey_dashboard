@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T11:59:34.027505+06:00",
+ "updated_at": "2026-12-20T17:58:53.961512+06:00",
  "source": "google-sheet-summary",
  "total": 1176,
  "reasons": {
@@ -10,14 +10,14 @@
    "Delayed"
   ],
   "values": [
-   674,
+   673,
    208,
    117,
-   177
+   178
   ]
  },
  "extra": {
-  "Partially Completed": 117
+  "Partially Completed": 116
  },
  "enumerators": 34,
  "divisions": null,
