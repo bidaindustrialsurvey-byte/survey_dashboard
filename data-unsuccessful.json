@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T17:59:04.003552+06:00",
+ "updated_at": "2026-12-27T23:58:50.445721+06:00",
  "source": "google-sheet-summary",
  "total": 1181,
  "reasons": {
@@ -17,7 +17,7 @@
   ]
  },
  "extra": {
-  "Partially Completed": 120
+  "Partially Completed": 119
  },
  "enumerators": 34,
  "divisions": null,
