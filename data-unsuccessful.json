@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-30T13:07:01.644081+06:00",
+ "updated_at": "2026-12-30T14:06:44.014886+06:00",
  "source": "google-sheet-summary",
- "total": 1149,
+ "total": 1138,
  "reasons": {
   "labels": [
    "Not Found",
@@ -12,8 +12,8 @@
   "values": [
    656,
    209,
-   104,
-   180
+   98,
+   175
   ]
  },
  "extra": {
